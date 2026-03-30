@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Borea Tourist Resort - Luxe & Aventure au cœur du Rugova Gorge, Pejë, Kosovo. Hébergements premium, télécabine, ski, randonnée et expériences montagne 4 saisons.">
+    <title>Borea Tourist Resort | Luxe Montagne au Kosovo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary: #003087; /* Bleu marine luxe inspiré du site original */
+            --accent: #00a651; /* Vert nature pour la montagne */
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', sans-serif;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #00a651;
+            transform: translateY(-1px);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 48, 135, 0.65), rgba(0, 48, 135, 0.65)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #00a651;
+        }
+        
+        .photo-placeholder {
+            position: relative;
+        }
+        
+        .photo-placeholder::before {
+            content: '📸 PHOTO À MODIFIER PLUS TARD';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            color: #003087;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- HEADER COMMUN À TOUTES LES PAGES (copie-colle dans chaque fichier si tu veux des pages séparées) -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-2">
+                <div class="w-10 h-10 bg-[#003087] rounded-2xl flex items-center justify-center text-white text-2xl font-bold">B</div>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight text-[#003087]">BOREA</h1>
+                    <p class="text-xs -mt-1 text-[#00a651] font-semibold">TOURIST RESORT</p>
+                </div>
+            </div>
+
+            <!-- Navigation (identique au site original) -->
+            <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#home" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="nav-link">Accueil</a>
+                <a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="nav-link">À propos</a>
+                <a href="#accommodations" onclick="document.getElementById('accommodations').scrollIntoView({behavior:'smooth'})" class="nav-link">Les Hébergements</a>
+                <a href="#hotel" onclick="document.getElementById('hotel').scrollIntoView({behavior:'smooth'})" class="nav-link">L'Hôtel</a>
+                <a href="#gondola" onclick="document.getElementById('gondola').scrollIntoView({behavior:'smooth'})" class="nav-link">La Télécabine & Activités</a>
+                <a href="#promenade" onclick="document.getElementById('promenade').scrollIntoView({behavior:'smooth'})" class="nav-link">La Promenade Montagne</a>
+                <a href="#investment" onclick="document.getElementById('investment').scrollIntoView({behavior:'smooth'})" class="nav-link">Investissement</a>
+                <a href="#news" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})" class="nav-link">Actualités</a>
+                <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-x-4">
+                <!-- Bouton réservation / enquiry (comme Property Enquiry) -->
+                <a href="#enquiry" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})" 
+                   class="bg-[#00a651] hover:bg-[#008c44] text-white px-6 py-3 rounded-3xl text-sm font-semibold flex items-center gap-x-2 transition">
+                    <i class="fas fa-calendar-alt"></i>
+                    RÉSERVER / DEMANDE
+                </a>
+                
+                <!-- Téléphone comme sur le site original -->
+                <a href="tel:+38349123456" class="flex items-center gap-x-2 text-[#003087] hover:text-[#00a651]">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span class="text-xs">+383 49 123 456</span>
+                    </div>
+                </a>
+                
+                <!-- Mobile menu -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-[#003087]">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t py-4 px-6 text-sm">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 nav-link">Accueil</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 nav-link">À propos</a>
+            <a href="#accommodations" onclick="toggleMobileMenu()" class="block py-2 nav-link">Les Hébergements</a>
+            <a href="#hotel" onclick="toggleMobileMenu()" class="block py-2 nav-link">L'Hôtel</a>
+            <a href="#gondola" onclick="toggleMobileMenu()" class="block py-2 nav-link">La Télécabine & Activités</a>
+            <a href="#promenade" onclick="toggleMobileMenu()" class="block py-2 nav-link">La Promenade Montagne</a>
+            <a href="#investment" onclick="toggleMobileMenu()" class="block py-2 nav-link">Investissement</a>
+            <a href="#news" onclick="toggleMobileMenu()" class="block py-2 nav-link">Actualités</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 nav-link">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO - Page d'accueil -->
+    <section id="home" class="hero-bg h-screen flex items-center text-white relative">
+        <div class="max-w-7xl mx-auto px-6 pt-20">
+            <div class="max-w-2xl">
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6">Un monde de montagne.<br>Un luxe incomparable.</h1>
+                <p class="text-2xl mb-8">Borea Tourist Resort – Le premier complexe de montagne 4 saisons au Kosovo. Télécabine, hébergements premium, vues sur le Rugova Gorge et expériences inoubliables.</p>
+                <div class="flex gap-4">
+                    <a href="#accommodations" onclick="document.getElementById('accommodations').scrollIntoView({behavior:'smooth'})" 
+                       class="bg-white text-[#003087] hover:bg-amber-100 px-8 py-4 rounded-3xl text-lg font-semibold inline-flex items-center">
+                        Découvrir les hébergements
+                    </a>
+                    <a href="#enquiry" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})" 
+                       class="border-2 border-white hover:bg-white hover:text-[#003087] px-8 py-4 rounded-3xl text-lg font-semibold inline-flex items-center">
+                        Demande de renseignements
+                    </a>
+                </div>
+                <div class="mt-12 flex items-center gap-8 text-sm">
+                    <div class="flex items-center"><i class="fas fa-skiing-nordic text-3xl mr-3"></i> Télécabine Rugova</div>
+                    <div class="flex items-center"><i class="fas fa-hiking text-3xl mr-3"></i> 120 km de sentiers</div>
+                    <div class="flex items-center"><i class="fas fa-utensils text-3xl mr-3"></i> Restaurants signature</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PHOTO À MODIFIER -->
+        <div class="photo-placeholder absolute bottom-8 right-8 bg-white/90 text-[#003087] text-xs px-4 py-2 rounded-3xl flex items-center shadow-xl">
+            <i class="fas fa-camera mr-2"></i>
+            Héro : Vue aérienne de la télécabine et du Resort avec les montagnes Rugova (remplace l'image dans .hero-bg)
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 flex flex-col items-center text-xs tracking-widest">
+            DÉFILER POUR EXPLORER
+            <i class="fas fa-chevron-down animate-bounce mt-2"></i>
+        </div>
+    </section>
+
+    <!-- SECTION VITALITÉ (adaptée du site original) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header text-4xl font-bold text-center mb-6 text-[#003087]">Une destination aventureuse pour chaque saison</h2>
+            <p class="text-center max-w-2xl mx-auto text-lg mb-16">Borea Tourist Resort vous offre un environnement vivant où vous pouvez choisir parmi une gamme complète de services et d'expériences au cœur du parc national de Rugova.</p>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/1016/800/600" alt="Ski en hiver" class="w-full h-80 object-cover rounded-3xl mb-6 shadow-xl">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Image hiver ski / télécabine enneigée avec clients heureux -->
+                    <h3 class="text-2xl font-semibold mb-2">Hiver magique</h3>
+                    <p class="text-gray-600">Ski, snowboard, raquettes et la plus belle télécabine du Kosovo.</p>
+                </div>
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/133/800/600" alt="Randonnée été" class="w-full h-80 object-cover rounded-3xl mb-6 shadow-xl">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Randonnée été dans le Rugova Gorge avec vue panoramique -->
+                    <h3 class="text-2xl font-semibold mb-2">Été inoubliable</h3>
+                    <p class="text-gray-600">Randonnées, VTT, canyoning et baignade en rivière de montagne.</p>
+                </div>
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/201/800/600" alt="Automne" class="w-full h-80 object-cover rounded-3xl mb-6 shadow-xl">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Automne couleurs à Borea avec vue sur les forêts -->
+                    <h3 class="text-2xl font-semibold mb-2">Toutes les saisons</h3>
+                    <p class="text-gray-600">Un lieu vivant 365 jours par an avec événements, spa et gastronomie locale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION ACCESSIBILITÉ -->
+    <section class="py-24 bg-[#f8f9fa]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="section-header text-4xl font-bold mb-6 text-[#003087]">Le port d'accueil de l'esprit kosovar</h2>
+                <p class="text-lg leading-relaxed">Grâce à sa position exceptionnelle à Pejë, Borea Tourist Resort est un point d'arrivée connecté vers le Rugova National Park. Un nid immersif pour des séjours courts ou longs.</p>
+                <ul class="mt-8 space-y-4 text-sm">
+                    <li class="flex gap-3"><i class="fas fa-check text-[#00a651]"></i> 25 minutes de l'aéroport de Pristina</li>
+                    <li class="flex gap-3"><i class="fas fa-check text-[#00a651]"></i> Accès direct à la télécabine</li>
+                    <li class="flex gap-3"><i class="fas fa-check text-[#00a651]"></i> Proximité des sites historiques de Pejë</li>
+                </ul>
+            </div>
+            <!-- PHOTO À MODIFIER -->
+            <div class="photo-placeholder">
+                <img src="https://picsum.photos/id/251/1200/800" alt="Accès Borea" class="rounded-3xl shadow-2xl">
+                <!-- PHOTO À MODIFIER PLUS TARD : Photo aérienne montrant l'accès au Resort depuis Pejë avec télécabine visible -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AUTHENTICITÉ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="section-header text-4xl font-bold mb-6 text-[#003087]">Les racines profondes d'un héritage millénaire</h2>
+            <p class="max-w-2xl mx-auto text-lg">Borea est un projet contemporain ancré dans la tradition kosovare. Engagement fort envers l'environnement et les communautés locales pour une expérience respectueuse et durable.</p>
+            
+            <div class="mt-16 grid md:grid-cols-4 gap-6">
+                <div class="photo-placeholder bg-white p-6 rounded-3xl shadow">
+                    <img src="https://picsum.photos/id/30/600/400" alt="Patrimoine" class="w-full rounded-2xl mb-4">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Image du patrimoine culturel kosovar (monastère ou artisanat) -->
+                    <p class="font-medium">Patrimoine UNESCO</p>
+                </div>
+                <div class="photo-placeholder bg-white p-6 rounded-3xl shadow">
+                    <img src="https://picsum.photos/id/866/600/400" alt="Nature" class="w-full rounded-2xl mb-4">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Forêt Rugova et rivière -->
+                    <p class="font-medium">Nature préservée</p>
+                </div>
+                <div class="photo-placeholder bg-white p-6 rounded-3xl shadow">
+                    <img src="https://picsum.photos/id/1005/600/400" alt="Gastronomie" class="w-full rounded-2xl mb-4">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Plat traditionnel kosovar servi au restaurant -->
+                    <p class="font-medium">Gastronomie locale</p>
+                </div>
+                <div class="photo-placeholder bg-white p-6 rounded-3xl shadow">
+                    <img src="https://picsum.photos/id/1018/600/400" alt="Communauté" class="w-full rounded-2xl mb-4">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Équipe locale ou villageois -->
+                    <p class="font-medium">Engagement local</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION "THE BEST-KEPT SECRET" - Les Hébergements (adapté des Residences) -->
+    <section id="accommodations" class="py-24 bg-[#003087] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-5xl font-bold mb-6">Le secret le mieux gardé du Kosovo</h2>
+                    <p class="text-xl mb-10">Borea Tourist Resort propose une sélection limitée d’hébergements premium avec vue imprenable sur le Rugova Gorge. Suites spacieuses, terrasses privées et services 5 étoiles.</p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start"><span class="bg-[#00a651] text-white w-6 h-6 rounded-2xl flex items-center justify-center text-xs mr-4 flex-shrink-0">01</span> Suites & Villas avec vue montagne</li>
+                        <li class="flex items-start"><span class="bg-[#00a651] text-white w-6 h-6 rounded-2xl flex items-center justify-center text-xs mr-4 flex-shrink-0">02</span> Maintenance toute l’année</li>
+                        <li class="flex items-start"><span class="bg-[#00a651] text-white w-6 h-6 rounded-2xl flex items-center justify-center text-xs mr-4 flex-shrink-0">03</span> Programme d’échange vacances</li>
+                        <li class="flex items-start"><span class="bg-[#00a651] text-white w-6 h-6 rounded-2xl flex items-center justify-center text-xs mr-4 flex-shrink-0">04</span> Accès direct télécabine</li>
+                    </ul>
+                </div>
+                <!-- PHOTO À MODIFIER -->
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/1015/900/700" alt="Hébergement Borea" class="rounded-3xl shadow-2xl">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Suite luxe avec vue sur les montagnes depuis la terrasse -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION L'HÔTEL (adapté de The Hotels) -->
+    <section id="hotel" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header text-4xl font-bold text-center mb-6 text-[#003087]">L’Hôtel Borea 5 étoiles</h2>
+            <p class="text-center max-w-xl mx-auto mb-16">Un hôtel de luxe international au cœur du Resort avec spa, piscine intérieure/extérieure, salle de fitness et service de conciergerie 24/7.</p>
+            
+            <div class="photo-placeholder grid md:grid-cols-2 gap-8">
+                <img src="https://picsum.photos/id/133/800/600" alt="Chambre hôtel" class="rounded-3xl">
+                <!-- PHOTO À MODIFIER PLUS TARD : Chambre deluxe de l'hôtel Borea -->
+                <img src="https://picsum.photos/id/201/800/600" alt="Spa" class="rounded-3xl">
+                <!-- PHOTO À MODIFIER PLUS TARD : Espace spa et piscine de l'hôtel -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION LA TÉLÉCABINE & ACTIVITÉS (adapté de The Marina) -->
+    <section id="gondola" class="py-24 bg-[#f8f9fa]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header text-4xl font-bold text-center mb-6 text-[#003087]">La Télécabine & les Activités</h2>
+            <div class="text-center mb-12">La première télécabine moderne du Kosovo – 438 places par heure, accès direct aux pistes et sentiers du Rugova.</div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow">
+                    <div class="photo-placeholder">
+                        <img src="https://picsum.photos/id/251/600/400" alt="Télécabine" class="w-full rounded-2xl mb-6">
+                        <!-- PHOTO À MODIFIER PLUS TARD : Télécabine Borea en action avec vue gorge -->
+                    </div>
+                    <h4 class="font-semibold text-xl">Télécabine Rugova</h4>
+                    <p class="text-gray-600">Montée en 8 minutes vers 1 800 m d’altitude.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow">
+                    <div class="photo-placeholder">
+                        <img src="https://picsum.photos/id/1005/600/400" alt="Ski" class="w-full rounded-2xl mb-6">
+                        <!-- PHOTO À MODIFIER PLUS TARD : Pistes ski ou randonnée -->
+                    </div>
+                    <h4 class="font-semibold text-xl">Activités 4 saisons</h4>
+                    <p class="text-gray-600">Ski, snowboard, VTT, canyoning, parapente.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow">
+                    <div class="photo-placeholder">
+                        <img src="https://picsum.photos/id/866/600/400" alt="Nature" class="w-full rounded-2xl mb-6">
+                        <!-- PHOTO À MODIFIER PLUS TARD : Vue panoramique depuis le sommet -->
+                    </div>
+                    <h4 class="font-semibold text-xl">Aventures nature</h4>
+                    <p class="text-gray-600">Plus de 120 km de sentiers balisés dans le parc national.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION LA PROMENADE MONTAGNE (adapté de The Promenade) -->
+    <section id="promenade" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header text-4xl font-bold text-center mb-6 text-[#003087]">La Promenade Montagne</h2>
+            <p class="text-center max-w-2xl mx-auto mb-12">Une promenade piétonne au cœur du Resort avec boutiques, cafés, restaurants et vue directe sur la vallée.</p>
+            
+            <div class="photo-placeholder relative">
+                <img src="https://picsum.photos/id/1018/1400/600" alt="Promenade" class="w-full rounded-3xl">
+                <!-- PHOTO À MODIFIER PLUS TARD : Vue large de la promenade piétonne du Resort avec terrasses et vue montagne -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION INVESTISSEMENT (identique au site original) -->
+    <section id="investment" class="py-24 bg-[#003087] text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Investissez dans l’avenir du tourisme kosovar</h2>
+            <p class="max-w-lg mx-auto mb-12">Opportunités limitées d’investissement dans les résidences et commerces du Borea Tourist Resort. Rendement attractif et emplacement unique.</p>
+            <a href="#enquiry" class="inline-flex items-center bg-white text-[#003087] px-10 py-5 rounded-3xl text-lg font-semibold">Télécharger la brochure d’investissement</a>
+        </div>
+    </section>
+
+    <!-- SECTION ACTUALITÉS (comme News) -->
+    <section id="news" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-header text-4xl font-bold text-center mb-12 text-[#003087]">Actualités Borea</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/30/600/400" alt="News 1" class="rounded-3xl mb-6">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Image actualité ouverture télécabine -->
+                    <div class="text-xs text-[#00a651]">15 MARS 2026</div>
+                    <h4 class="font-semibold">Ouverture officielle de la télécabine</h4>
+                </div>
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/133/600/400" alt="News 2" class="rounded-3xl mb-6">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Image événement hiver -->
+                    <div class="text-xs text-[#00a651]">05 FÉVRIER 2026</div>
+                    <h4 class="font-semibold">Lancement de la saison ski 2025-2026</h4>
+                </div>
+                <div class="photo-placeholder">
+                    <img src="https://picsum.photos/id/201/600/400" alt="News 3" class="rounded-3xl mb-6">
+                    <!-- PHOTO À MODIFIER PLUS TARD : Image partenariat ou événement culturel -->
+                    <div class="text-xs text-[#00a651]">10 JANVIER 2026</div>
+                    <h4 class="font-semibold">Nouveau partenariat avec les guides locaux</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE ENQUIRY / RÉSERVATION (comme Property Enquiry) -->
+    <section id="enquiry" class="py-24 bg-[#f8f9fa]">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-[#003087]">Demande de renseignements / Réservation</h2>
+            <form class="space-y-6 bg-white p-10 rounded-3xl shadow-xl">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="Nom complet" class="w-full px-6 py-4 border rounded-3xl focus:outline-none focus:border-[#00a651]">
+                    <input type="email" placeholder="Email" class="w-full px-6 py-4 border rounded-3xl focus:outline-none focus:border-[#00a651]">
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="tel" placeholder="Téléphone" class="w-full px-6 py-4 border rounded-3xl focus:outline-none focus:border-[#00a651]">
+                    <input type="text" placeholder="Type de séjour (hôtel / villa / ski)" class="w-full px-6 py-4 border rounded-3xl focus:outline-none focus:border-[#00a651]">
+                </div>
+                <textarea placeholder="Votre message ou dates souhaitées" rows="5" class="w-full px-6 py-4 border rounded-3xl focus:outline-none focus:border-[#00a651]"></textarea>
+                <button type="submit" class="w-full bg-[#00a651] hover:bg-[#008c44] text-white py-5 rounded-3xl font-semibold text-lg">ENVOYER MA DEMANDE</button>
+                <p class="text-center text-xs text-gray-500">Nous vous répondons sous 24h • Confidentialité garantie</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold mb-6">Nous contacter</h2>
+                <p class="text-lg mb-8">Borea Tourist Resort<br>Pejë, Rugova National Park<br>Kosovo</p>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4"><i class="fas fa-phone text-2xl text-[#00a651]"></i> +383 49 123 456</div>
+                    <div class="flex items-center gap-4"><i class="fas fa-envelope text-2xl text-[#00a651]"></i> info@boreatouristresort.com</div>
+                    <div class="flex items-center gap-4"><i class="fas fa-instagram text-2xl text-[#00a651]"></i> @borea_tourist_resort</div>
+                </div>
+            </div>
+            <!-- PHOTO À MODIFIER -->
+            <div class="photo-placeholder">
+                <img src="https://picsum.photos/id/1005/900/700" alt="Carte ou vue Resort" class="rounded-3xl shadow-2xl">
+                <!-- PHOTO À MODIFIER PLUS TARD : Carte interactive ou photo aérienne du Resort entier -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (commun à toutes les pages) -->
+    <footer class="bg-[#003087] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 text-sm">
+            <div>
+                <div class="flex items-center gap-x-2 mb-6">
+                    <div class="w-8 h-8 bg-white text-[#003087] rounded-2xl flex items-center justify-center text-xl font-bold">B</div>
+                    <span class="text-2xl font-bold">BOREA TOURIST RESORT</span>
+                </div>
+                <p class="text-white/70">Luxury Mountain Living &amp; Tourism<br>Pejë • Kosovo</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Navigation</h4>
+                <div class="space-y-2 text-white/70">
+                    <a href="#home" class="block">Accueil</a>
+                    <a href="#about" class="block">À propos</a>
+                    <a href="#accommodations" class="block">Les Hébergements</a>
+                    <a href="#hotel" class="block">L’Hôtel</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Découvrez</h4>
+                <div class="space-y-2 text-white/70">
+                    <a href="#gondola" class="block">Télécabine & Activités</a>
+                    <a href="#promenade" class="block">Promenade Montagne</a>
+                    <a href="#investment" class="block">Investissement</a>
+                    <a href="#news" class="block">Actualités</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Suivez-nous</h4>
+                <div class="flex gap-6 text-2xl">
+                    <a href="https://www.instagram.com/borea_tourist_resort/" target="_blank" class="hover:text-[#00a651]"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-[#00a651]"><i class="fab fa-facebook"></i></a>
+                </div>
+                <p class="mt-8 text-xs text-white/60">© 2026 Borea Tourist Resort – Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Scroll progress bar optionnel (comme beaucoup de sites luxe)
+        console.log('%c✅ Site Borea Tourist Resort prêt ! Toutes les sections correspondent aux pages du site vloramarina.com. Remplace les images avec tes photos Instagram.', 'color:#00a651; font-size:14px');
+    </script>
+</body>
+</html>
